@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { highlight, type Language } from "@/lib/highlight";
 
 const metrics =
-  "p-3 font-mono text-xs leading-relaxed whitespace-pre [tab-size:4]";
+  "code-surface p-3 font-mono text-xs leading-relaxed whitespace-pre [tab-size:4]";
 
 export function CodeEditor({
   value,

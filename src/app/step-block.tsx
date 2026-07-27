@@ -48,7 +48,7 @@ export function StepBlock({
 
       {step.background && (
         <details className="group mt-2 max-w-2xl">
-          <summary className="cursor-pointer list-none text-xs opacity-45 hover:opacity-80">
+          <summary className="cursor-pointer list-none py-1.5 text-xs opacity-45 hover:opacity-80">
             <span className="inline-block w-3 transition-transform group-open:rotate-90">
               ›
             </span>
@@ -84,7 +84,7 @@ export function StepBlock({
                 setCode(step.code);
                 setResult(null);
               }}
-              className="text-[0.65rem] underline opacity-50 hover:opacity-100"
+              className="px-2 py-1 text-xs underline opacity-50 hover:opacity-100"
             >
               reset
             </button>
@@ -97,7 +97,7 @@ export function StepBlock({
             <button
               onClick={() => void run()}
               disabled={running}
-              className="rounded border border-current/30 px-3 py-1 text-xs font-medium disabled:opacity-40"
+              className="min-h-11 rounded-lg border border-current/30 px-4 text-sm font-medium disabled:opacity-40 sm:min-h-9 sm:text-xs"
             >
               {running ? "Running…" : "▶ Run"}
             </button>
