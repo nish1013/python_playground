@@ -5,7 +5,6 @@
   --foreground: #171717;
 }
 
-/* System font stacks, not webfonts — this has to render with the network off. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -20,6 +19,17 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+/* An explicit choice wins over the system preference, in both directions. */
+:root[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+:root[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
@@ -75,6 +85,28 @@ code {
     --tok-builtin: #79c0ff;
     --tok-punct: #8b949e;
   }
+}
+
+:root[data-theme="dark"] {
+  --tok-comment: #8b949e;
+  --tok-keyword: #ff7b72;
+  --tok-string: #a5d6ff;
+  --tok-number: #79c0ff;
+  --tok-function: #d2a8ff;
+  --tok-class: #ffa657;
+  --tok-builtin: #79c0ff;
+  --tok-punct: #8b949e;
+}
+
+:root[data-theme="light"] {
+  --tok-comment: #6a737d;
+  --tok-keyword: #cf222e;
+  --tok-string: #0a3069;
+  --tok-number: #0550ae;
+  --tok-function: #8250df;
+  --tok-class: #953800;
+  --tok-builtin: #0550ae;
+  --tok-punct: #57606a;
 }
 
 .token.comment,
@@ -150,4 +182,22 @@ code {
 /* Prism marks Python's `def name` and `class Name` with this. */
 .token.function-definition {
   color: var(--tok-function);
+}
+
+/* --- Mobile ------------------------------------------------------------------ */
+
+/* iOS zooms the page when a focused input is under 16px. That zoom does not
+   undo itself, so the code blocks use 16px on small screens. */
+@media (max-width: 640px) {
+  .code-surface {
+    font-size: 16px;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-wrap: break-word;
 }
