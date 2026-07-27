@@ -35,12 +35,20 @@ material — other forms, related built-ins, the variant you will want soon.
 
 ## Running it
 
+Node 20.9 or newer (`.nvmrc` pins it):
+
 ```sh
+nvm use
 npm install
 npm run dev
 ```
 
-Then open <http://localhost:3000>.
+Then open <http://localhost:3000>. To check a production build the way it is
+deployed:
+
+```sh
+npm run build && npm start
+```
 
 ## How it works
 
