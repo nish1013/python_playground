@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* System font stacks, not webfonts — this has to render with the network off. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* --- The editable code overlay -----------------------------------------------
+   The textarea's own text is transparent so the highlighted <pre> underneath
+   shows through. Two things therefore need saying explicitly, because both
+   default to `currentColor` and would be invisible. */
+
+/* Selection: translucent, so the highlighted text stays readable through it. */
+.code-input::selection {
+  background: color-mix(in srgb, var(--foreground) 28%, transparent);
+}
+
+/* A blinking bar you can actually see. Some browsers render a 1px caret very
+   faintly against a dark background, so give it a little presence. */
+.code-input {
+  caret-color: var(--foreground);
+}
+
+/* --- Syntax highlighting -----------------------------------------------------
+   A small Prism theme, roughly GitHub's palette, defined as variables so light
+   and dark are one set of rules rather than two stylesheets to toggle. */
+
+:root {
+  --tok-comment: #6a737d;
+  --tok-keyword: #cf222e;
+  --tok-string: #0a3069;
+  --tok-number: #0550ae;
+  --tok-function: #8250df;
+  --tok-class: #953800;
+  --tok-builtin: #0550ae;
+  --tok-punct: #57606a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tok-comment: #8b949e;
+    --tok-keyword: #ff7b72;
+    --tok-string: #a5d6ff;
+    --tok-number: #79c0ff;
+    --tok-function: #d2a8ff;
+    --tok-class: #ffa657;
+    --tok-builtin: #79c0ff;
+    --tok-punct: #8b949e;
+  }
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--tok-comment);
+  font-style: italic;
+}
+
+.token.punctuation,
+.token.operator {
+  color: var(--tok-punct);
+}
+
+.token.keyword,
+.token.boolean,
+.token.important,
+.token.atrule {
+  color: var(--tok-keyword);
+}
+
+.token.string,
+.token.char,
+.token.triple-quoted-string,
+.token.attr-value,
+.token.regex,
+.token.string-interpolation,
+.token.template-string {
+  color: var(--tok-string);
+}
+
+/* The {expr} inside an f-string or template literal is code, not text, so it
+   takes the foreground colour and the braces take the keyword colour. That
+   distinction is the whole point of the f-string steps in the guide — you can
+   see at a glance whether interpolation is actually happening.
+   These must come after the string rules above: same specificity, so the
+   later rule wins. */
+.token.interpolation {
+  color: var(--foreground);
+}
+
+.token.interpolation-punctuation,
+.token.template-punctuation {
+  color: var(--tok-keyword);
+}
+
+.token.number,
+.token.constant,
+.token.symbol {
+  color: var(--tok-number);
+}
+
+.token.function,
+.token.method {
+  color: var(--tok-function);
+}
+
+.token.class-name,
+.token.decorator,
+.token.annotation,
+.token.tag,
+.token.attr-name {
+  color: var(--tok-class);
+}
+
+.token.builtin,
+.token.parameter,
+.token.property {
+  color: var(--tok-builtin);
+}
+
+/* Prism marks Python's `def name` and `class Name` with this. */
+.token.function-definition {
+  color: var(--tok-function);
+}
