@@ -22,7 +22,7 @@ export function createWorkerPythonRuntime(): PythonRuntime {
   }
 
   function spawn(): Worker {
-    const created = new Worker(WORKER_URL);
+    const created = new Worker(WORKER_URL, { type: "module" });
     created.onmessage = (event: MessageEvent) => {
       const data = event.data;
       if (data.type === "status") {

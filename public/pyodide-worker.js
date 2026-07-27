@@ -1,5 +1,4 @@
-const PYODIDE_VERSION = "314.0.3";
-const INDEX_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pyodide.mjs";
 
 let pyodide = null;
 
@@ -7,8 +6,7 @@ async function boot() {
   if (pyodide) return pyodide;
 
   postMessage({ type: "status", status: "loading" });
-  importScripts(`${INDEX_URL}pyodide.js`);
-  pyodide = await loadPyodide({ indexURL: INDEX_URL });
+  pyodide = await loadPyodide();
   postMessage({ type: "status", status: "ready" });
   return pyodide;
 }
@@ -21,7 +19,6 @@ async function run(id, code) {
   try {
     const py = await boot();
 
-    // Package loading writes progress to stdout, so capture only after it.
     await py.loadPackagesFromImports(code);
     py.setStdout({ batched: (line) => (stdout += line + "\n") });
     py.setStderr({ batched: (line) => (stderr += line + "\n") });
@@ -51,8 +48,10 @@ async function run(id, code) {
   }
 }
 
+let queue = Promise.resolve();
+
 onmessage = (event) => {
   const { type, id, code } = event.data;
-  if (type === "run") void run(id, code);
+  if (type === "run") queue = queue.then(() => run(id, code));
   if (type === "boot") void boot();
 };
