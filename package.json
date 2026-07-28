@@ -12,6 +12,13 @@
     "check": "npm run lint && tsc --noEmit && npm test && npm run verify"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "^6.20.3",
+    "@codemirror/commands": "^6.10.4",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.12.4",
+    "@codemirror/state": "^6.7.1",
+    "@codemirror/view": "^6.43.7",
+    "@lezer/highlight": "^1.2.3",
     "next": "16.2.12",
     "prismjs": "^1.30.0",
     "react": "19.2.4",

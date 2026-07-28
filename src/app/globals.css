@@ -43,25 +43,10 @@ code {
   font-size: 0.9em;
 }
 
-/* --- The editable code overlay -----------------------------------------------
-   The textarea's own text is transparent so the highlighted <pre> underneath
-   shows through. Two things therefore need saying explicitly, because both
-   default to `currentColor` and would be invisible. */
-
-/* Selection: translucent, so the highlighted text stays readable through it. */
-.code-input::selection {
-  background: color-mix(in srgb, var(--foreground) 28%, transparent);
-}
-
-/* A blinking bar you can actually see. Some browsers render a 1px caret very
-   faintly against a dark background, so give it a little presence. */
-.code-input {
-  caret-color: var(--foreground);
-}
-
 /* --- Syntax highlighting -----------------------------------------------------
-   A small Prism theme, roughly GitHub's palette, defined as variables so light
-   and dark are one set of rules rather than two stylesheets to toggle. */
+   A palette in the shape of GitHub's, defined as variables so light and dark
+   are one set of rules rather than two stylesheets to toggle. Both the static
+   blocks (Prism) and the editors (CodeMirror) read these same variables. */
 
 :root {
   --tok-comment: #6a737d;
